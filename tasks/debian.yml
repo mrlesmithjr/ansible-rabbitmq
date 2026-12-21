@@ -10,35 +10,26 @@
   register: result
   until: result is successful
 
-- name: debian | add RabbitMQ repo GPG Signin Keys
-  ansible.builtin.get_url:
-    url: "{{ rabbitmq_debian_repo_key }}"
-    dest: "/usr/share/keyrings/rabbitmq-server.asc"
-    mode: "0644"
-  become: true
-  register: result
-  until: result is successful
 
 - name: debian | adding RabbitMQ repo
-  ansible.builtin.apt_repository:
-    repo: "{{ rabbitmq_debian_repo }}"
+  ansible.builtin.deb822_repository:
+    name: rabbitmq-server
+    types: deb
+    uris: "{{ rabbitmq_debian_repo }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: "main"
+    signed_by: "{{ rabbitmq_debian_repo_key }}"
     state: present
   become: true
-  register: result
-  until: result is successful
-
-- name: debian | adding RabbitMQ relang repo public GPG key to the apt repo
-  ansible.builtin.get_url:
-    url: "{{ rabbitmq_debian_erlang_repo_key }}"
-    dest: "/usr/share/keyrings/rabbitmq-erlang.asc"
-    mode: "0644"
-  become: true
-  register: result
-  until: result is successful
 
 - name: debian | add Rabbitmq erlang repo
-  ansible.builtin.apt_repository:
-    repo: "{{ rabbitmq_debian_erlang_repo }}"
+  ansible.builtin.deb822_repository:
+    name: rabbitmq-erlang
+    types: deb
+    uris: "{{ rabbitmq_debian_erlang_repo }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: "main"
+    signed_by: "{{ rabbitmq_debian_erlang_repo_key }}"
     state: present
   become: true
   when: rabbitmq_debian_erlang_from_rabbit
