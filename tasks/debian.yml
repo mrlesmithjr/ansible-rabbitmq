@@ -39,6 +39,7 @@
     name:
       - rabbitmq-server{{ (rabbitmq_debian_version_defined and rabbitmq_debian_version is defined) | ternary(['=', rabbitmq_debian_version] | join(''), '') }}
     state: present
+    update_cache: true
   become: true
   register: result
   until: result is successful
