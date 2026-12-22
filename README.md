@@ -17,6 +17,10 @@ For any required Ansible roles, review:
 
 [defaults/main.yml](defaults/main.yml)
 
+### Breaking Change
+
+The variables `rabbitmq_debian_repo` and `rabbitmq_debian_erlang_repo` now include ONLY the urls of the apt repos.
+
 ## Dependencies
 
 ## Example Playbook

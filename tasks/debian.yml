@@ -20,6 +20,7 @@
     components: "main"
     signed_by: "{{ rabbitmq_debian_repo_key }}"
     state: present
+    install_python_debian: true
   become: true
 
 - name: debian | add Rabbitmq erlang repo
@@ -31,8 +32,17 @@
     components: "main"
     signed_by: "{{ rabbitmq_debian_erlang_repo_key }}"
     state: present
+    install_python_debian: true
   become: true
   when: rabbitmq_debian_erlang_from_rabbit
+
+- name: debian | remove legacy repo signing keys
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  with_items:
+    - /usr/share/keyrings/rabbitmq-server.asc
+    - /usr/share/keyrings/rabbitmq-erlang.asc
 
 - name: debian | installing RabbitMQ server
   ansible.builtin.apt:
