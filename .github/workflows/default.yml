@@ -31,6 +31,7 @@ jobs:
           # - ubuntu2004
           - ubuntu2204
           - ubuntu2404
+          - debian13
         python-version: [3.13]
     steps:
       - uses: actions/checkout@v6
