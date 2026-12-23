@@ -41,8 +41,11 @@
     path: "{{ item }}"
     state: absent
   with_items:
-    - /usr/share/keyrings/rabbitmq-server.asc
-    - /usr/share/keyrings/rabbitmq-erlang.asc
+    - "/usr/share/keyrings/rabbitmq-server.asc"
+    - "/usr/share/keyrings/rabbitmq-erlang.asc"
+    - "/etc/apt/sources.list.d/deb1_rabbitmq_com_rabbitmq_server_{{ ansible_facts['distribution'] | lower }}_{{ ansible_facts['distribution_release'] }}.list"
+    - "/etc/apt/sources.list.d/deb1_rabbitmq_com_rabbitmq_erlang_{{ ansible_facts['distribution'] | lower }}_{{ ansible_facts['distribution_release'] }}.list"
+  become: true
 
 - name: debian | installing RabbitMQ server
   ansible.builtin.apt:
